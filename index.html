@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Thzavio</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .panel {
+            background-color: #1a1a1a;
+            border: 2px solid #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            margin: 0 0 25px 0;
+            font-size: 28px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #ffffff;
+            padding-bottom: 10px;
+        }
+
+        /* Estilo do Switch Único */
+        .switch-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+
+        .switch-label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        /* Switch CSS */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #ffffff;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+            background-color: #000000;
+        }
+
+        .btn-injetar {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        .btn-injetar:hover {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="panel">
+        <h1>Thzavio</h1>
+        
+        <!-- Única Função: HS Pescoço + HS Alto -->
+        <div class="switch-container">
+            <span class="switch-label">HS Pescoço + HS Alto</span>
+            <label class="switch">
+                <input type="checkbox" id="funcaoUnica">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="btn-injetar" onclick="injetar()">INJETAR</button>
+
+        <div class="status" id="statusMsg">Função desativada</div>
+    </div>
+
+    <script>
+        function injetar() {
+            const ativado = document.getElementById('funcaoUnica').checked;
+            const status = document.getElementById('statusMsg');
+
+            if (!ativado) {
+                status.innerText = "Ative o switch para injetar!";
+                return;
+            }
+
+            status.innerText = "Injetando: HS Pescoço + HS Alto...";
+
+            // Simula processamento rápido
+            setTimeout(() => {
+                status.innerText = "Sucesso! Abrindo Free Fire...";
+                
+                // Abre o Free Fire
+                window.location.href = "freefire://";
+            }, 800);
+        }
+    </script>
+
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado com sucesso!"))
+        .catch((error) => console.error("Erro ao registrar Service Worker:", error));
+    }
+  </script>
+</body>
+</html>
